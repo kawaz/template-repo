@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- 言語別セットアップ（使うものだけ残す） ---
+
+      # # Bun
+      # - uses: oven-sh/setup-bun@v2
+      # # Node.js
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 'lts/*'
+      # # Rust
+      # - uses: dtolnay/rust-toolchain@master
+      #   with:
+      #     toolchain: stable
+      #     components: rustfmt, clippy
+      # - uses: Swatinem/rust-cache@v2
+      # # MoonBit
+      # - uses: niceball/setup-moonbit@v1
+
+      # --- just セットアップ ---
+      - uses: extractions/setup-just@v2
+
+      # --- チェック ---
+      - run: just fmt-check
+      - run: just check
+      - run: just test
